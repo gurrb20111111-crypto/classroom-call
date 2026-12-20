@@ -1,5 +1,17 @@
 # 교실 호출 (Classroom Call)
 
+> **English summary**
+>
+> Classroom Call lets a teacher in the staff room send a short message, such as "Jisu, please come to the student affairs office," that appears full-screen on **one classroom's interactive whiteboard only**, without interrupting the whole school with a PA announcement. It stays out of sight until a call arrives, then disappears on its own.
+>
+> - **Delivery:** each class has its own channel. On the school LAN the teacher's PC sends directly to the whiteboard with no external server; if that path is blocked, it falls back automatically to a public relay (ntfy.sh).
+> - **Reliability:** the whiteboard sends a receipt the moment the call is displayed; if none arrives in time, the sender sees "delivery failed." A **connection check** shows which classrooms can receive before a call is sent, and the classroom can reply with one tap ("Sending the student now," "After class," "Student not here," "Got it").
+> - **Clients:** an Android app for the whiteboard (Java, no external libraries, about 37 KB), a Windows receiver for classroom PCs (Python/Tkinter), and two static web pages for sending and receiving.
+> - **Status:** in use at a middle school in Seoul since July 2026, expanded to its current form in September 2026. The channel protocol is documented in [PROTOCOL.md](PROTOCOL.md).
+>
+> I designed the system and its features; the code was implemented with AI coding assistants. The rest of this README is in Korean.
+
+
 교무실에서 한 줄 보내면 **그 반 전자칠판에만** 수업 화면 위로 크게 뜨는 호출 시스템입니다.
 평소엔 화면을 전혀 차지하지 않다가, 호출이 올 때만 검은 전체화면 + 큰 글씨로 떴다가 스스로 사라집니다.
 
